@@ -958,6 +958,78 @@
         margin: 0;
       }
 
+      /* ── Wedding Weekend ── */
+      #weekend {
+        background: var(--light-gray);
+      }
+
+      #weekend .weekend-header {
+        text-align: center;
+        margin-bottom: 3.5rem;
+      }
+
+      .weekend-days {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      .weekend-day-image {
+        text-align: center;
+        margin-bottom: 1.8rem;
+      }
+
+      .weekend-day-image img {
+        height: 160px;
+        width: auto;
+        display: inline-block;
+      }
+
+      .weekend-day-label {
+        font-family: Italiana, Georgia, serif;
+        font-size: clamp(2.4rem, 3.5vw, 3.4rem);
+        font-weight: 400;
+        color: var(--dark);
+        line-height: 1.1;
+        margin-bottom: 0.6rem;
+      }
+
+      .weekend-day-meta {
+        font-size: 0.72rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 1.6rem;
+      }
+
+      .weekend-day-desc {
+        line-height: 1.9;
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin-bottom: 1.4rem;
+      }
+
+      .weekend-dress {
+        border-top: 1px solid var(--line);
+        padding-top: 1rem;
+      }
+
+      .weekend-dress-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--secondary);
+        margin-bottom: 0.4rem;
+      }
+
+      .weekend-dress p {
+        font-size: 0.88rem;
+        line-height: 1.75;
+        color: var(--muted);
+      }
+
       /* ── Responsive ── */
       @media (max-width: 768px) {
         .hero-wedding-date {
@@ -981,6 +1053,16 @@
           gap: 2.5rem;
           padding: 30px 6%;
           padding-top: 90px;
+        }
+
+        .weekend-days {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .weekend-day-image img {
+          height: 120px;
+          width: auto;
         }
 
         #travel {
@@ -1150,6 +1232,7 @@
           <li><a href="#home" data-i18n="nav.home">Home</a></li>
           <li><a href="#location" data-i18n="nav.location">Location</a></li>
           <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a href="#weekend">Weekend</a></li>
           <li><a href="#travel" data-i18n="nav.travel">Travel</a></li>
           <li><a href="#stay" data-i18n="nav.stay">Stay</a></li>
           <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
@@ -1178,6 +1261,7 @@
         <li><a href="#home" data-i18n="nav.home">Home</a></li>
         <li><a href="#location" data-i18n="nav.location">Location</a></li>
         <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+        <li><a href="#weekend">Weekend</a></li>
         <li><a href="#travel" data-i18n="nav.travel">Travel</a></li>
         <li><a href="#stay" data-i18n="nav.stay">Stay</a></li>
         <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
@@ -1571,6 +1655,69 @@
       </div>
     </section>
 
+    <!-- ── Wedding Weekend ── -->
+    <section id="weekend">
+      <div class="section-inner">
+        <div class="weekend-header">
+          <div class="section-label">The Celebration</div>
+          <h2 class="display">The Wedding Weekend</h2>
+        </div>
+
+        <div class="weekend-days">
+          <!-- Friday -->
+          <div class="weekend-day">
+            <div class="weekend-day-image">
+              <img src="assets/cocktail.png" alt="Cocktail illustration" />
+            </div>
+            <div class="weekend-day-label">Welcome Event</div>
+            <div class="weekend-day-meta">
+              Friday, October 1st &nbsp;|&nbsp; 5pm – 10pm
+            </div>
+            <p class="weekend-day-desc">
+              Kick off the wedding weekend with a Mexican fiesta! Join us for an
+              evening of Mexican food, drinks, and great company as we raise a
+              glass to the celebration ahead.
+            </p>
+            <div class="weekend-dress">
+              <div class="weekend-dress-label">Dress Code</div>
+              <p>
+                Cocktail Attire. Think button ups for men and cocktail dresses
+                for women.
+              </p>
+            </div>
+          </div>
+
+          <!-- Saturday -->
+          <div class="weekend-day">
+            <div class="weekend-day-image">
+              <img src="assets/rings.png" alt="Wedding rings illustration" />
+            </div>
+            <div class="weekend-day-label">Wedding Day</div>
+            <div class="weekend-day-meta">
+              Saturday, October 2nd &nbsp;|&nbsp; 4pm – 12am
+            </div>
+            <p class="weekend-day-desc">
+              The big day! Join us as we say our vows and celebrate into the
+              night with dinner, dancing, and all the joy we can fit into one
+              evening.
+            </p>
+            <div class="weekend-dress">
+              <div class="weekend-dress-label">Dress Code</div>
+              <p>
+                Colorful Formal. Encouraged to do solid colors; ruffles,
+                sparkles, fringe, and texture are very welcome.
+                <br /><br />
+                <strong>Women:</strong> long dresses and jumpsuits. The ceremony
+                will be on grass, so keep that in mind for shoes. <br /><br />
+                <strong>Men:</strong> suit and tie. Kindly avoid floral print,
+                black, and dark colors.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ── Travel ── -->
     <section id="travel">
       <div class="section-inner">
@@ -1581,12 +1728,6 @@
           <h2 class="display" data-i18n="travel.title">
             Getting There and Back
           </h2>
-          <p class="travel-intro" data-i18n="travel.globalentry">
-            We strongly recommend getting <strong>Global Entry</strong> before
-            the wedding. It gives you access to expedited SENTRI lanes at the
-            land border, which makes a significant difference whether you're
-            walking or driving across.
-          </p>
         </div>
         <!-- Airports -->
         <div class="travel-section-block">
@@ -1748,6 +1889,12 @@
           <h3 class="travel-block-title" data-i18n="travel.border.title">
             Border Wait Times
           </h3>
+          <p class="travel-intro" data-i18n="travel.globalentry">
+            We strongly recommend getting <strong>Global Entry</strong> before
+            the wedding. It gives you access to expedited SENTRI lanes at the
+            land border, which makes a significant difference whether you're
+            walking or driving across.
+          </p>
           <p data-i18n="travel.border.global">
             <strong>With Global Entry:</strong> Global Entry members can use the
             expedited SENTRI pedestrian lanes, where waits are often around
@@ -1861,9 +2008,11 @@
 
         <!-- Vista Hermosa -->
         <div class="stay-card">
-          <video class="stay-card-video" autoplay muted loop playsinline>
-            <source src="assets/vista-hermosa.mp4" type="video/mp4" />
-          </video>
+          <img
+            class="stay-card-img"
+            src="assets/vista-hermosa.jpg"
+            alt="Entrance of Vista Hermosa Resort"
+          />
           <div class="stay-card-body">
             <div class="stay-card-title-row">
               <h3 class="stay-card-title" data-i18n="stay.hotel.title">
@@ -1978,26 +2127,8 @@
           </button>
           <div class="faq-answer">
             <p data-i18n="faq.a1">
-              Yes! Once you're in the Rosarito/Tijuana area, we'll have shuttles
-              running from a hotel in Rosarito to the venue. The exact hotel is
-              still to be confirmed. We'll share full details closer to the
-              date.
-            </p>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">
-            <span data-i18n="faq.q2"
-              >Are the ceremony and reception outdoors?</span
-            >
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-answer">
-            <p data-i18n="faq.a2">
-              Yes and yes! Both the ceremony and reception are outdoors. The
-              reception will be held under a tent, so you'll have the best of
-              both worlds.
+              Yes! Shuttle services will be provided between Vista Hermosa Hotel
+              and the venue.
             </p>
           </div>
         </div>
@@ -2041,10 +2172,11 @@
           </button>
           <div class="faq-answer">
             <p data-i18n="faq.a4">
-              No — tap water in Mexico should not be drunk without purifying it
+              No. tap water in Mexico should not be drunk without purifying it
               first. Most accommodations will provide purified water in jugs; if
-              yours doesn't, just ask the staff and they'll bring some. Be
-              cautius at restarurants.
+              yours doesn't, just ask the staff and they'll bring some. All
+              restaurants, bars, and food vendors use purified water for
+              everything they prepare, including ice cubes.
             </p>
           </div>
         </div>
@@ -2069,11 +2201,10 @@
           </button>
           <div class="faq-answer">
             <p data-i18n="faq.a6">
-              We're keeping our wedding intimate and have carefully curated our
-              guest list. We kindly ask that attendance be limited to those
-              named on your invitation — no additional guests or little ones, as
-              much as we'd love to meet them all. We truly appreciate your
-              understanding.
+              We kindly ask that attendance be limited to those named on your
+              invitation. Your formal invitation will indicate whether you've
+              been provided a plus one. We've put a lot of love into our guest
+              list and truly appreciate your understanding.
             </p>
           </div>
         </div>
@@ -2101,8 +2232,7 @@
           <div class="faq-answer">
             <p data-i18n="faq.achildren">
               As much as we love your little ones, our wedding will be an
-              adults-only celebration. The only exceptions are the children of
-              our wedding party. We truly appreciate your understanding.
+              adults-only celebration. We truly appreciate your understanding.
             </p>
           </div>
         </div>
@@ -2120,6 +2250,22 @@
               with for easy communication and bookings.
               <strong>Ignacio Taxis: +52 661 112 7482</strong> (contact on
               WhatsApp)
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq.q2"
+              >Are the ceremony and reception outdoors?</span
+            >
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq.a2">
+              Yes and yes! Both the ceremony and reception are outdoors. The
+              reception will be held under a tent, so you'll have the best of
+              both worlds.
             </p>
           </div>
         </div>
@@ -2219,7 +2365,7 @@
           "travel.label": "Travel Details",
           "travel.title": "Getting There and Back",
           "travel.globalentry":
-            "We strongly recommend getting <strong>Global Entry</strong> before the wedding. It gives you access to expedited SENTRI lanes at the land border, which makes a significant difference whether you're walking or driving across.",
+            "We strongly recommend getting <strong>Global Entry</strong> before the wedding. It gives you access to expedited SENTRI lanes at the land border, which makes a significant difference if you're walking or driving across.",
           "travel.intro":
             "Here's everything you need to know about getting to and from beautiful Rosarito.",
           "travel.arriving.title": "Getting to Rosarito",
@@ -2321,7 +2467,7 @@
           "stay.note.recommend":
             "We warmly recommend staying at one of the two options below — both are wonderful choices and we'd love to have you close by. Even if you've received an invitation to stay at Villa del Paraíso, you're more than welcome to choose Vista Hermosa Resort instead. Just be sure to let us know via the interest form so we can plan accordingly.",
           "stay.note.villa":
-            "Please know that the villas are invite-only due to limited availability.",
+            "Please know that Villa Del Paraiso is invite-only due to limited availability.",
           "stay.note.other":
             "Of course, you're free to stay anywhere in the area that suits you. We just want to let you know that event transportation will only be available for guests staying at Vista Hermosa Resort — so if you choose to stay elsewhere, you'll be responsible for getting to and from the celebrations on your own.",
           "gallery.title": "A bit of us",
@@ -2344,7 +2490,7 @@
             "Yes! As with any international travel, we encourage you to be mindful and ensure you have all the proper documentation when crossing the border. Travel smart, and avoid areas that feel unfamiliar or uncomfortable. Transportation will be provided for all events taking place outside the designated hotels, so you'll always have a safe and easy way to get around. All hotels and the venue have 24/7 security for your comfort and peace of mind.",
           "faq.q1": "Will there be transportation to and from events?",
           "faq.a1":
-            "Yes! Once you're in the Rosarito/Tijuana area, we'll have shuttles running from a hotel in Rosarito to the venue. The exact hotel is still to be confirmed. We'll share full details closer to the date.",
+            "Yes! Shuttle services will be provided between Vista Hermosa Hotel and the venue.",
           "faq.q2": "Are the ceremony and reception outdoors?",
           "faq.a2":
             "Yes and yes! Both the ceremony and reception are outdoors. The reception will be held under a tent, so you'll have the best of both worlds.",
@@ -2359,7 +2505,7 @@
             "Most likely not. The majority of places accept credit cards and US dollars. That said, you do get a better exchange rate with pesos, so it's worth having a few on hand if you plan to explore locally.",
           "faq.q4": "Can I drink the tap water?",
           "faq.a4":
-            "No — tap water in Mexico should not be drunk without purifying it first. Most accommodations will provide purified water in jugs; if yours doesn't, just ask the staff and they'll bring some. All restaurants, bars, and food vendors use purified water for everything they prepare, including ice cubes.",
+            "No. tap water in Mexico should not be drunk without purifying it first. Most accommodations will provide purified water in jugs; if yours doesn't, just ask the staff and they'll bring some. All restaurants, bars, and food vendors use purified water for everything they prepare, including ice cubes.",
           "faq.qparking": "Is there parking at the venue?",
           "faq.aparking":
             "Yes! There is secured parking inside the venue. You're welcome to drive your car and leave it overnight if needed.",
@@ -2376,7 +2522,7 @@
             "San Diego is the nearest major medical center, approximately 45 minutes north of the venue. In the event of an emergency, that is your best option for comprehensive care. For minor needs, there are clinics and pharmacies available in Rosarito.",
           "faq.qchildren": "Can I bring my children?",
           "faq.achildren":
-            "As much as we love your little ones, our wedding will be an adults-only celebration. The only exceptions are the children of our wedding party. We truly appreciate your understanding.",
+            "As much as we love your little ones, our wedding will be an adults-only celebration. We truly appreciate your understanding.",
           "faq.qtaxi": "How should I get a taxi?",
           "faq.ataxi":
             "To get a taxi, call a local taxi service directly. Taxis prefer cash, so please bring cash if you plan to use one. We also recommend downloading WhatsApp and saving the taxi company we work with for easy communication and bookings. <strong>Ignacio Taxis: +52 661 112 7482</strong> (contact on WhatsApp)",
@@ -2541,7 +2687,7 @@
             "¡Sí! Como en cualquier viaje internacional, te recomendamos ser precavido y asegurarte de tener toda la documentación necesaria al cruzar la frontera. Viaja con inteligencia y evita zonas que se sientan desconocidas o incómodas. Se proporcionará transporte para todos los eventos fuera de los hoteles designados, así que siempre tendrás una forma segura y fácil de movilizarte. Todos los hoteles y el lugar cuentan con seguridad las 24 horas para tu tranquilidad.",
           "faq.q1": "¿Habrá transporte hacia y desde los eventos?",
           "faq.a1":
-            "¡Sí! Una vez que estés en la zona de Rosarito/Tijuana, tendremos camionetas desde un hotel en Rosarito hasta el lugar. El hotel exacto está por confirmarse. Compartiremos todos los detalles más cerca de la fecha.",
+            "¡Sí! Se proporcionará servicio de transporte entre el Hotel Vista Hermosa y el lugar del evento.",
           "faq.q2": "¿La ceremonia y la recepción son al aire libre?",
           "faq.a2":
             "¡Sí en ambos casos! Tanto la ceremonia como la recepción son al aire libre. La recepción se realizará bajo una carpa, así que tendrás lo mejor de los dos mundos.",
@@ -2572,7 +2718,7 @@
             "San Diego es el centro médico más cercano, a unos 45 minutos al norte del lugar. En caso de emergencia, es tu mejor opción para atención médica integral. Para necesidades menores, hay clínicas y farmacias disponibles en Rosarito.",
           "faq.qchildren": "¿Puedo traer a mis hijos?",
           "faq.achildren":
-            "Aunque amamos a sus pequeños, nuestra boda será una celebración solo para adultos. Las únicas excepciones son los hijos de nuestros padrinos y madrinas. Agradecemos sinceramente su comprensión.",
+            "Aunque amamos a sus pequeños, nuestra boda será una celebración solo para adultos. Agradecemos sinceramente su comprensión.",
           "faq.qtaxi": "¿Cómo consigo un taxi?",
           "faq.ataxi":
             "Para conseguir un taxi, llama directamente a un servicio local. Los taxis prefieren efectivo, así que trae efectivo si planeas usarlos. También recomendamos descargar WhatsApp y guardar la empresa de taxis con la que trabajamos para facilitar la comunicación y las reservas. <strong>Ignacio Taxis: +52 661 112 7482</strong> (contactar por WhatsApp)",
