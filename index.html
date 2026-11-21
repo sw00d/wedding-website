@@ -270,7 +270,7 @@
       }
 
       .hero-and {
-        font-family: "Great Vibes", cursive;
+        font-family: "SamAndFrida", cursive;
         font-style: italic;
         font-size: clamp(1rem, 11vw, 4rem);
         line-height: 2rem;
@@ -961,6 +961,7 @@
       /* ── Wedding Weekend ── */
       #weekend {
         background: var(--light-gray);
+        padding-bottom: 2rem;
       }
 
       #weekend .weekend-header {
@@ -971,7 +972,8 @@
       .weekend-days {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 4rem;
+        column-gap: 4rem;
+        row-gap: 0;
         align-items: start;
       }
 
@@ -1000,7 +1002,17 @@
         letter-spacing: 0.18em;
         text-transform: uppercase;
         color: var(--muted);
+        margin-bottom: 0.4rem;
+      }
+
+      .weekend-day-venue {
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        color: var(--muted);
         margin-bottom: 1.6rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
       }
 
       .weekend-day-desc {
@@ -1028,6 +1040,78 @@
         font-size: 0.88rem;
         line-height: 1.75;
         color: var(--muted);
+      }
+
+      .weekend-collage-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        background: none;
+        border: none;
+        cursor: pointer;
+        margin: 1.6rem auto 0;
+        padding: 0;
+        width: fit-content;
+      }
+
+      .weekend-collage-btn-text {
+        font-size: 0.65rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--dark);
+      }
+
+      .weekend-collage-btn svg {
+        transition: transform 0.35s ease;
+        color: var(--dark);
+      }
+
+      .weekend-collage-btn.open svg {
+        transform: rotate(180deg);
+      }
+
+      .weekend-collage {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.5s ease,
+          padding 0.4s ease;
+      }
+
+      .weekend-collage.open {
+        max-height: 2000px;
+        padding-top: 2.5rem;
+        border-top: 1px solid var(--line);
+        margin-top: 1rem;
+      }
+
+      .weekend-collage-item img {
+        width: 100%;
+        display: block;
+        border-radius: 2px;
+      }
+
+      .weekend-collage-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--secondary);
+        text-align: center;
+        margin-bottom: 0.8rem;
+      }
+
+      .weekend-collage-desc {
+        font-size: 0.88rem;
+        line-height: 1.75;
+        color: var(--muted);
+        margin-bottom: 1rem;
       }
 
       /* ── Responsive ── */
@@ -1058,6 +1142,10 @@
         .weekend-days {
           grid-template-columns: 1fr;
           gap: 3rem;
+        }
+
+        .weekend-collage {
+          grid-template-columns: 1fr;
         }
 
         .weekend-day-image img {
@@ -1229,10 +1317,8 @@
       <a class="nav-brand" href="#home">Sam &amp; Frida</a>
       <div class="nav-right">
         <ul class="nav-links">
-          <li><a href="#home" data-i18n="nav.home">Home</a></li>
           <li><a href="#location" data-i18n="nav.location">Location</a></li>
-          <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
-          <li><a href="#weekend">Weekend</a></li>
+          <li><a href="#weekend" data-i18n="nav.weekend">Schedule</a></li>
           <li><a href="#travel" data-i18n="nav.travel">Travel</a></li>
           <li><a href="#stay" data-i18n="nav.stay">Stay</a></li>
           <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
@@ -1258,10 +1344,8 @@
     <div class="nav-drawer-overlay" id="navDrawerOverlay"></div>
     <div class="nav-drawer" id="navDrawer" aria-hidden="true">
       <ul class="nav-drawer-links">
-        <li><a href="#home" data-i18n="nav.home">Home</a></li>
         <li><a href="#location" data-i18n="nav.location">Location</a></li>
-        <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
-        <li><a href="#weekend">Weekend</a></li>
+        <li><a href="#weekend" data-i18n="nav.weekend">Weekend</a></li>
         <li><a href="#travel" data-i18n="nav.travel">Travel</a></li>
         <li><a href="#stay" data-i18n="nav.stay">Stay</a></li>
         <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
@@ -1659,8 +1743,10 @@
     <section id="weekend">
       <div class="section-inner">
         <div class="weekend-header">
-          <div class="section-label">The Celebration</div>
-          <h2 class="display">The Wedding Weekend</h2>
+          <div class="section-label" data-i18n="weekend.label">
+            The Celebration
+          </div>
+          <h2 class="display" data-i18n="weekend.title">The Wedding Weekend</h2>
         </div>
 
         <div class="weekend-days">
@@ -1669,18 +1755,26 @@
             <div class="weekend-day-image">
               <img src="assets/cocktail.png" alt="Cocktail illustration" />
             </div>
-            <div class="weekend-day-label">Welcome Event</div>
-            <div class="weekend-day-meta">
+            <div class="weekend-day-label" data-i18n="weekend.friday.label">
+              Welcome Event
+            </div>
+            <div class="weekend-day-meta" data-i18n="weekend.friday.meta">
               Friday, October 1st &nbsp;|&nbsp; 5pm – 10pm
             </div>
-            <p class="weekend-day-desc">
+            <div class="weekend-day-venue">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Villa del Paraíso · Rosarito, Mexico
+            </div>
+            <p class="weekend-day-desc" data-i18n="weekend.friday.desc">
               Kick off the wedding weekend with a Mexican fiesta! Join us for an
               evening of Mexican food, drinks, and great company as we raise a
               glass to the celebration ahead.
             </p>
             <div class="weekend-dress">
-              <div class="weekend-dress-label">Dress Code</div>
-              <p>
+              <div class="weekend-dress-label" data-i18n="weekend.dressCode">
+                Dress Code
+              </div>
+              <p data-i18n="weekend.friday.dress">
                 Cocktail Attire. Think button ups for men and cocktail dresses
                 for women.
               </p>
@@ -1692,26 +1786,94 @@
             <div class="weekend-day-image">
               <img src="assets/rings.png" alt="Wedding rings illustration" />
             </div>
-            <div class="weekend-day-label">Wedding Day</div>
-            <div class="weekend-day-meta">
+            <div class="weekend-day-label" data-i18n="weekend.saturday.label">
+              Wedding Day
+            </div>
+            <div class="weekend-day-meta" data-i18n="weekend.saturday.meta">
               Saturday, October 2nd &nbsp;|&nbsp; 4pm – 12am
             </div>
-            <p class="weekend-day-desc">
-              The big day! Join us as we say our vows and celebrate into the
-              night with dinner, dancing, and all the joy we can fit into one
-              evening.
-            </p>
+            <div class="weekend-day-venue">
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              Villa del Paraíso · Rosarito, Mexico
+            </div>
+            <p class="weekend-day-desc" data-i18n="weekend.saturday.desc">
+              Our ceremony will take place on the lawn overlooking the water
+              (yes, there will be views), followed by cocktails, dinner, and
+              dancing under the stars.            </p>
             <div class="weekend-dress">
-              <div class="weekend-dress-label">Dress Code</div>
-              <p>
-                Colorful Formal. Encouraged to do solid colors; ruffles,
-                sparkles, fringe, and texture are very welcome.
-                <br /><br />
-                <strong>Women:</strong> long dresses and jumpsuits. The ceremony
-                will be on grass, so keep that in mind for shoes. <br /><br />
-                <strong>Men:</strong> suit and tie. Kindly avoid floral print,
-                black, and dark colors.
+              <div class="weekend-dress-label" data-i18n="weekend.dressCode">
+                Dress Code
+              </div>
+              <p data-i18n="weekend.saturday.dress">
+                We invite you to celebrate in fun colors and detailed formal
+                wear! Solid colors are encouraged, and playful details such as
+                ruffles, sparkles, fringe, and textured fabrics are welcome.
+                Have fun with it! Click below for specifics.
               </p>
+            </div>
+            <button
+              class="weekend-collage-btn"
+              id="collageBtn"
+              aria-expanded="false"
+            >
+              <span class="weekend-collage-btn-text" data-i18n="weekend.seeMore"
+                >See What We Mean</span
+              >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+          </div>
+
+          <div class="weekend-collage" id="weekendCollage">
+            <div class="weekend-collage-item">
+              <div
+                class="weekend-collage-label"
+                data-i18n="weekend.collage.suits.label"
+              >
+                Suits &amp; Tailored Looks
+              </div>
+              <p
+                class="weekend-collage-desc"
+                data-i18n="weekend.collage.suits.desc"
+              >
+                Colored suits or dark suits with a pop of colour encouraged.
+                Think colorful ties, bow ties, or pocket squares. Feel free to
+                have fun with your button ups.
+              </p>
+              <img
+                src="assets/collage-suits.jpg"
+                alt="Suits and tailored formalwear inspiration"
+              />
+            </div>
+            <div class="weekend-collage-item">
+              <div
+                class="weekend-collage-label"
+                data-i18n="weekend.collage.dresses.label"
+              >
+                Dresses &amp; Jumpsuits
+              </div>
+              <p
+                class="weekend-collage-desc"
+                data-i18n="weekend.collage.dresses.desc"
+              >
+                Colorful floor-length dresses or jumpsuits. If possible, kindly
+                avoid floral prints and dark colors. Our ceremony will take
+                place on grass, so please choose your footwear accordingly.
+              </p>
+              <img
+                src="assets/collage-dresses.jpg"
+                alt="Dresses and gowns inspiration"
+              />
             </div>
           </div>
         </div>
@@ -2275,7 +2437,7 @@
     <!-- ── RSVP ── -->
     <section id="rsvp">
       <div class="section-label" data-i18n="rsvp.label">
-        Let us know you'll be there
+        Let us know if you'll be there
       </div>
       <h2 class="display" data-i18n="rsvp.heading">
         The party wouldn't<br />be the same without you.
@@ -2350,6 +2512,30 @@
           "nav.location": "Location",
           "nav.travel": "Travel",
           "nav.gallery": "Gallery",
+          "nav.weekend": "Schedule",
+          "weekend.label": "The Celebration",
+          "weekend.title": "The Wedding Weekend",
+          "weekend.friday.label": "Welcome Event",
+          "weekend.friday.meta": "Friday, October 1st &nbsp;|&nbsp; 5pm – 10pm",
+          "weekend.friday.desc":
+            "Kick off the wedding weekend with a Mexican fiesta! Join us for an evening of Mexican food, drinks, and great company as we raise a glass to the celebration ahead.",
+          "weekend.saturday.label": "Wedding Day",
+          "weekend.saturday.meta":
+            "Saturday, October 2nd &nbsp;|&nbsp; 4pm – 12am",
+          "weekend.saturday.desc":
+            "Our ceremony will take place on the lawn overlooking the water (yes, there will be views), followed by cocktails, dinner, and dancing under the stars. Dress to impress.",
+          "weekend.dressCode": "Dress Code",
+          "weekend.friday.dress":
+            "Cocktail Attire. Think button ups for men and cocktail dresses for women.",
+          "weekend.saturday.dress":
+            "We invite you to celebrate in fun colors and detailed formal wear! Solid colors are encouraged, and playful details such as ruffles, sparkles, fringe, and textured fabrics are welcome. Have fun with it! Click below for specifics.",
+          "weekend.seeMore": "See What We Mean",
+          "weekend.collage.suits.label": "Suits &amp; Tailored Looks",
+          "weekend.collage.suits.desc":
+            "Colored suits or dark suits with a pop of colour encouraged. Think colorful ties, bow ties, or pocket squares. Feel free to have fun with your button ups.",
+          "weekend.collage.dresses.label": "Dresses &amp; Jumpsuits",
+          "weekend.collage.dresses.desc":
+            "Colorful floor-length dresses or jumpsuits. If possible, kindly avoid floral prints and dark colors. Our ceremony will take place on grass, so please choose your footwear accordingly.",
           "hero.and": "&amp;",
           "hero.scroll": "Scroll",
           "location.label": "Where we'll celebrate",
@@ -2526,7 +2712,7 @@
           "faq.qtaxi": "How should I get a taxi?",
           "faq.ataxi":
             "To get a taxi, call a local taxi service directly. Taxis prefer cash, so please bring cash if you plan to use one. We also recommend downloading WhatsApp and saving the taxi company we work with for easy communication and bookings. <strong>Ignacio Taxis: +52 661 112 7482</strong> (contact on WhatsApp)",
-          "rsvp.label": "Let us know you'll be there",
+          "rsvp.label": "Let us know if you'll be there",
           "rsvp.text": "We'd love to celebrate this day with you.",
           "rsvp.btn": "RSVP Here",
           "rsvp.note": "Link coming soon",
@@ -2545,6 +2731,31 @@
           "nav.location": "Locación",
           "nav.travel": "Viaje",
           "nav.gallery": "Galería",
+          "nav.weekend": "Programa",
+          "weekend.label": "La Celebración",
+          "weekend.title": "El Fin de Semana de Boda",
+          "weekend.friday.label": "Evento de Bienvenida",
+          "weekend.friday.meta":
+            "Viernes, 1 de octubre &nbsp;|&nbsp; 5pm – 10pm",
+          "weekend.friday.desc":
+            "¡Comienza el fin de semana de boda con una fiesta mexicana! Acompáñanos para una noche de comida mexicana, bebidas y buena compañía mientras brindamos por la celebración que nos espera.",
+          "weekend.saturday.label": "El Gran Día",
+          "weekend.saturday.meta":
+            "Sábado, 2 de octubre &nbsp;|&nbsp; 4pm – 12am",
+          "weekend.saturday.desc":
+            "¡El gran día! La ceremonia comenzará puntualmente a las 4pm, así que por favor llega antes de las 3:30pm.",
+          "weekend.dressCode": "Código de Vestimenta",
+          "weekend.friday.dress":
+            "Traje de cóctel. Camisas de vestir para ellos y vestidos de cóctel para ellas.",
+          "weekend.saturday.dress":
+            "¡Te invitamos a celebrar con colores vivos y ropa formal con detalles! Se recomiendan colores sólidos, y los detalles divertidos como volantes, brillos, flecos y telas texturizadas son bienvenidos. ¡Diviértete con tu look!",
+          "weekend.seeMore": "Ve lo que queremos decir",
+          "weekend.collage.suits.label": "Trajes y Looks Formales",
+          "weekend.collage.suits.desc":
+            "Se animan los trajes de colores o trajes oscuros con un toque de color. Piensa en corbatas coloridas, corbatines o pañuelos de bolsillo. ¡Siéntete libre de divertirte con tu atuendo!",
+          "weekend.collage.dresses.label": "Vestidos y Monos",
+          "weekend.collage.dresses.desc":
+            "Vestidos largos o monos de colores. Si es posible, evita los estampados florales y los colores oscuros. La ceremonia se llevará a cabo en el jardín, así que por favor elige tu calzado con cuidado.",
           "hero.and": "y",
           "hero.scroll": "Desplazar",
           "location.label": "Dónde celebraremos",
@@ -3077,6 +3288,15 @@
             .forEach((el) => el.classList.remove("open"));
           if (!isOpen) item.classList.add("open");
         });
+      });
+
+      // ── Dress code collage toggle ─────────────────────────────────────────
+      const collageBtn = document.getElementById("collageBtn");
+      const weekendCollage = document.getElementById("weekendCollage");
+      collageBtn.addEventListener("click", () => {
+        const isOpen = weekendCollage.classList.toggle("open");
+        collageBtn.classList.toggle("open", isOpen);
+        collageBtn.setAttribute("aria-expanded", isOpen);
       });
     </script>
   </body>
