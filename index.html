@@ -934,6 +934,183 @@
         color: var(--muted);
       }
 
+      /* ── Explore ── */
+      #explore {
+        background: var(--primary);
+        padding: 100px 7%;
+      }
+
+      #explore .section-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      #explore .section-header {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+
+      .explore-intro {
+        max-width: 600px;
+        margin: 0.75rem auto 3rem;
+        color: var(--muted);
+        font-size: 0.94rem;
+        line-height: 1.8;
+        text-align: center;
+      }
+
+      .explore-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 1.5rem;
+      }
+
+      /* First 3 regular cards: 3 per row */
+      .explore-card:not(.explore-card--feature) {
+        grid-column: span 2;
+      }
+
+      /* Last 2 regular cards: 2 per row, filling the full width */
+      .explore-card:nth-child(5),
+      .explore-card:nth-child(6) {
+        grid-column: span 3;
+      }
+
+      @media (max-width: 900px) {
+        .explore-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .explore-card--feature {
+          grid-column: 1 / -1;
+        }
+        .explore-card:not(.explore-card--feature),
+        .explore-card:nth-child(5),
+        .explore-card:nth-child(6) {
+          grid-column: span 1;
+        }
+      }
+
+      @media (max-width: 580px) {
+        .explore-grid {
+          grid-template-columns: 1fr;
+        }
+        .explore-card:not(.explore-card--feature),
+        .explore-card:nth-child(5),
+        .explore-card:nth-child(6) {
+          grid-column: span 1;
+        }
+      }
+
+      .explore-card {
+        border: 1px solid var(--line);
+        padding: 2rem 1.75rem;
+        display: flex;
+        flex-direction: column;
+        background: var(--cream);
+      }
+
+      .explore-card-tag {
+        font-size: 0.63rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--secondary);
+        margin-bottom: 0.6rem;
+      }
+
+      .explore-card-title {
+        font-family: "Italiana", Georgia, serif;
+        font-size: 1.45rem;
+        color: var(--dark);
+        margin-bottom: 0.9rem;
+        line-height: 1.2;
+      }
+
+      .explore-card-desc {
+        font-size: 0.88rem;
+        line-height: 1.8;
+        color: var(--muted);
+        flex: 1;
+      }
+
+      .explore-card-link {
+        display: inline-block;
+        margin-top: 1.4rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--dark);
+        text-decoration: none;
+        border-bottom: 1px solid var(--dark);
+        padding-bottom: 2px;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+        align-self: flex-start;
+      }
+
+      .explore-card-link:hover {
+        color: var(--secondary);
+        border-color: var(--secondary);
+      }
+
+      /* Feature card (Valle de Guadalupe) */
+      .explore-card--feature {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+      }
+
+      @media (max-width: 700px) {
+        .explore-card--feature {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .explore-card-divider {
+        border: none;
+        border-top: 1px solid var(--line);
+        margin: 1.25rem 0;
+      }
+
+      .explore-card-contact-label {
+        font-size: 0.63rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.6rem;
+      }
+
+      .explore-card-contact-name {
+        font-family: "Italiana", Georgia, serif;
+        font-size: 1.3rem;
+        color: var(--dark);
+        margin-bottom: 0.6rem;
+      }
+
+      .explore-card-contact-detail {
+        font-size: 0.85rem;
+        line-height: 1.9;
+        color: var(--muted);
+      }
+
+      .explore-card-contact-detail a {
+        color: var(--dark);
+        text-decoration: none;
+        border-bottom: 1px solid var(--line);
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+      }
+
+      .explore-card-contact-detail a:hover {
+        color: var(--secondary);
+        border-color: var(--secondary);
+      }
+
       /* ── Footer ── */
       footer {
         background: var(--dark);
@@ -1394,7 +1571,9 @@
         </div>
         <div class="detail-row">
           <small data-i18n="location.dateLabel">Date</small>
-          <div data-i18n="location.dateValue">Saturday, October 2, 2027</div>
+          <div data-i18n="location.dateValue">
+            Friday, October 1 – Saturday, October 2, 2027
+          </div>
         </div>
         <div class="detail-row">
           <small data-i18n="location.addressLabel">Address</small>
@@ -1744,7 +1923,7 @@
       <div class="section-inner">
         <div class="weekend-header">
           <div class="section-label" data-i18n="weekend.label">
-            The Celebration
+            The Schedule
           </div>
           <h2 class="display" data-i18n="weekend.title">The Wedding Weekend</h2>
         </div>
@@ -1762,7 +1941,19 @@
               Friday, October 1st &nbsp;|&nbsp; 5pm – 10pm
             </div>
             <div class="weekend-day-venue">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
               Villa del Paraíso · Rosarito, Mexico
             </div>
             <p class="weekend-day-desc" data-i18n="weekend.friday.desc">
@@ -1793,13 +1984,26 @@
               Saturday, October 2nd &nbsp;|&nbsp; 4pm – 12am
             </div>
             <div class="weekend-day-venue">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <svg
+                width="11"
+                height="11"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
               Villa del Paraíso · Rosarito, Mexico
             </div>
             <p class="weekend-day-desc" data-i18n="weekend.saturday.desc">
               Our ceremony will take place on the lawn overlooking the water
               (yes, there will be views), followed by cocktails, dinner, and
-              dancing under the stars.            </p>
+              dancing under the stars.
+            </p>
             <div class="weekend-dress">
               <div class="weekend-dress-label" data-i18n="weekend.dressCode">
                 Dress Code
@@ -1866,9 +2070,10 @@
                 class="weekend-collage-desc"
                 data-i18n="weekend.collage.dresses.desc"
               >
-                Colorful floor-length dresses or jumpsuits. If possible, kindly
-                avoid floral prints and dark colors. Our ceremony will take
-                place on grass, so please choose your footwear accordingly.
+                Colorful floor-length dresses or jumpsuits.
+                <strong>Kindly avoid floral prints and dark colors.</strong> Our
+                ceremony will take place on grass, so please choose your
+                footwear accordingly.
               </p>
               <img
                 src="assets/collage-dresses.jpg"
@@ -1891,6 +2096,16 @@
             Getting There and Back
           </h2>
         </div>
+        <!-- Important -->
+        <div class="travel-important">
+          <p data-i18n="travel.important">
+            <strong>Important:</strong> Please bring a valid passport book or
+            passport card for your trip to Mexico and return to the United
+            States. Global Entry members should also bring their physical Global
+            Entry cards to access expedited pedestrian lanes.
+          </p>
+        </div>
+
         <!-- Airports -->
         <div class="travel-section-block">
           <h3 class="travel-block-title" data-i18n="travel.airports.title">
@@ -2079,15 +2294,6 @@
           </p>
         </div>
 
-        <!-- Important + closing -->
-        <div class="travel-important">
-          <p data-i18n="travel.important">
-            <strong>Important:</strong> Please bring a valid passport book for
-            your trip to Mexico and return to the United States. Global Entry
-            members should also bring their physical Global Entry cards to
-            access expedited pedestrian lanes.
-          </p>
-        </div>
         <p class="travel-closing" data-i18n="travel.closing">
           We can't wait to celebrate with you in beautiful Rosarito!
         </p>
@@ -2193,8 +2399,8 @@
             <p data-i18n="stay.hotel.body">
               For everyone else, we highly recommend
               <strong>Vista Hermosa Resort</strong>: a cozy, condominium-style
-              hacienda boutique hotel just 5–8 minutes from the venue, nestled
-              next to the famous Puerto Nuevo lobster village.
+              hacienda boutique hotel just 10 minute drive from the venue,
+              nestled next to the famous Puerto Nuevo lobster village.
             </p>
             <p data-i18n="stay.hotel.transport">
               One of the best perks: Vista Hermosa provides transportation to
@@ -2434,6 +2640,168 @@
       </div>
     </section>
 
+    <!-- ── Things to Do ── -->
+    <section id="explore">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="section-label" data-i18n="explore.label">
+            While You're Here
+          </div>
+          <h2 class="display" data-i18n="explore.heading">
+            Things to Do in Rosarito
+          </h2>
+        </div>
+
+        <div class="explore-grid">
+          <!-- Valle de Guadalupe — featured full-width card -->
+          <div class="explore-card explore-card--feature">
+            <div>
+              <div class="explore-card-tag" data-i18n="explore.valle.tag">
+                Day Trip · ~1 hr
+              </div>
+              <h3 class="explore-card-title" data-i18n="explore.valle.title">
+                Valle de Guadalupe
+              </h3>
+              <p class="explore-card-desc" data-i18n="explore.valle.desc">
+                Discover Valle de Guadalupe — home to over 200 wineries and one
+                of Baja California's most beloved destinations. About an hour
+                south of Rosarito, the valley is known for its boutique
+                wineries, acclaimed open-air restaurants, and sweeping vineyard
+                views.
+              </p>
+            </div>
+            <div>
+              <div
+                class="explore-card-contact-label"
+                data-i18n="explore.valle.guide.label"
+              >
+                Recommended Guide
+              </div>
+              <div class="explore-card-contact-name">Ray Ochoa</div>
+              <div class="explore-card-contact-detail">
+                <a
+                  href="https://www.bajawineanddinetours.com"
+                  target="_blank"
+                  rel="noopener"
+                  >bajawineanddinetours.com</a
+                ><br />
+                <a href="mailto:bajawineanddinetours@gmail.com"
+                  >bajawineanddinetours@gmail.com</a
+                ><br />
+                <span data-i18n="explore.valle.guide.mobile"
+                  >Mobile &amp; WhatsApp:</span
+                >
+                <a href="tel:+18587902380">858 790 2380</a><br />
+                <em
+                  data-i18n="explore.valle.guide.whatsapp"
+                  style="font-size: 0.8rem"
+                  >(WhatsApp is the fastest way to book)</em
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Horseback Riding -->
+          <div class="explore-card">
+            <div class="explore-card-tag" data-i18n="explore.horses.tag">
+              Adventure
+            </div>
+            <h3 class="explore-card-title" data-i18n="explore.horses.title">
+              Horseback Riding
+            </h3>
+            <p class="explore-card-desc" data-i18n="explore.horses.desc">
+              Step back in time and experience life in the Old West as you ride
+              through 1,000 acres of privately owned ranch land and untouched
+              wilderness. Breathe in the wide-open spaces, take in the sweeping
+              views, and enjoy sights of grazing cattle, free-roaming horses,
+              vibrant wildflowers, and native birds.
+            </p>
+            <a
+              class="explore-card-link"
+              href="https://bajabyhorse.com/"
+              target="_blank"
+              rel="noopener"
+              data-i18n="explore.book"
+              >Book here &rarr;</a
+            >
+          </div>
+
+          <!-- Bajamar Golf -->
+          <div class="explore-card">
+            <div class="explore-card-tag" data-i18n="explore.golf.tag">
+              Activity
+            </div>
+            <h3 class="explore-card-title" data-i18n="explore.golf.title">
+              Bajamar Golf Resort
+            </h3>
+            <p class="explore-card-desc" data-i18n="explore.golf.desc">
+              Plan a round of golf at Bajamar Golf Resort, where you can enjoy
+              stunning oceanfront views and beautifully designed courses along
+              the Baja coastline. The perfect way to relax and take in the
+              scenery before the weekend festivities begin.
+            </p>
+            <a
+              class="explore-card-link"
+              href="https://www.golfbajamar.com/campodegolf/"
+              target="_blank"
+              rel="noopener"
+              data-i18n="explore.book"
+              >Book here &rarr;</a
+            >
+          </div>
+
+          <!-- Puerto Nuevo -->
+          <div class="explore-card">
+            <div class="explore-card-tag" data-i18n="explore.puerto.tag">
+              To Eat
+            </div>
+            <h3 class="explore-card-title" data-i18n="explore.puerto.title">
+              Puerto Nuevo
+            </h3>
+            <p class="explore-card-desc" data-i18n="explore.puerto.desc">
+              We are right at the start of lobster season, and Puerto Nuevo is
+              the perfect place to enjoy a traditional mariscos and lobster
+              meal. All restaurants in the area are great, but
+              <strong>Ortega's</strong> is the most popular — a classic stop
+              along the Baja coast.
+            </p>
+          </div>
+
+          <!-- El Encanto / Los Portales -->
+          <div class="explore-card">
+            <div class="explore-card-tag" data-i18n="explore.encanto.tag">
+              To Eat
+            </div>
+            <h3 class="explore-card-title" data-i18n="explore.encanto.title">
+              El Encanto &amp; Los Portales
+            </h3>
+            <p class="explore-card-desc" data-i18n="explore.encanto.desc">
+              Visit one of the most popular spots along the Baja coast — two
+              lively restaurants just two minutes south of Villa del Paraíso.
+              Enjoy incredible drinks, great music, and stunning ocean views all
+              in one place.
+            </p>
+          </div>
+
+          <!-- Splash -->
+          <div class="explore-card">
+            <div class="explore-card-tag" data-i18n="explore.splash.tag">
+              To Eat
+            </div>
+            <h3 class="explore-card-title" data-i18n="explore.splash.title">
+              Splash
+            </h3>
+            <p class="explore-card-desc" data-i18n="explore.splash.desc">
+              Located right next to the venue, Splash is a great spot for casual
+              Mexican food and catching a game. Relaxed atmosphere, good food,
+              and an easy walk from Villa del Paraíso — perfect for a laid-back
+              meal before or after the festivities.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ── RSVP ── -->
     <section id="rsvp">
       <div class="section-label" data-i18n="rsvp.label">
@@ -2513,7 +2881,7 @@
           "nav.travel": "Travel",
           "nav.gallery": "Gallery",
           "nav.weekend": "Schedule",
-          "weekend.label": "The Celebration",
+          "weekend.label": "The Schedule",
           "weekend.title": "The Wedding Weekend",
           "weekend.friday.label": "Welcome Event",
           "weekend.friday.meta": "Friday, October 1st &nbsp;|&nbsp; 5pm – 10pm",
@@ -2535,7 +2903,7 @@
             "Colored suits or dark suits with a pop of colour encouraged. Think colorful ties, bow ties, or pocket squares. Feel free to have fun with your button ups.",
           "weekend.collage.dresses.label": "Dresses &amp; Jumpsuits",
           "weekend.collage.dresses.desc":
-            "Colorful floor-length dresses or jumpsuits. If possible, kindly avoid floral prints and dark colors. Our ceremony will take place on grass, so please choose your footwear accordingly.",
+            "Colorful floor-length dresses or jumpsuits. <strong>Kindly avoid floral prints and dark colors.</strong> Our ceremony will take place on grass, so please choose your footwear accordingly.",
           "hero.and": "&amp;",
           "hero.scroll": "Scroll",
           "location.label": "Where we'll celebrate",
@@ -2543,7 +2911,7 @@
           "location.venueLabel": "Venue",
           "location.addressLabel": "Address",
           "location.dateLabel": "Date",
-          "location.dateValue": "Saturday, October 2, 2027",
+          "location.dateValue": "Friday, October 1 – Saturday, October 2, 2027",
           "location.mapLink": "View on Google Maps →",
           "details.heading": "Meet us by the sea.",
           "gallery.label": "A bit of us",
@@ -2619,7 +2987,7 @@
           "travel.airports.compare":
             "We recommend comparing flights into both airports to find the option that works best for your travel plans!",
           "travel.important":
-            "<strong>Important:</strong> Please bring a valid passport book for your trip to Mexico and return to the United States. Global Entry members should also bring their physical Global Entry cards to access expedited pedestrian lanes.",
+            "<strong>Important:</strong> Please bring a valid passport book or passport card for your trip to Mexico and return to the United States. Global Entry members should also bring their physical Global Entry cards to access expedited pedestrian lanes.",
           "travel.closing":
             "We can't wait to celebrate with you in beautiful Rosarito!",
           "nav.stay": "Stay",
@@ -2634,7 +3002,7 @@
             "Check-in: Friday at 12:00 PM &nbsp;·&nbsp; Check-out: Sunday at 6:00 PM",
           "stay.hotel.title": "Vista Hermosa Hotel — Our Recommendation",
           "stay.hotel.body":
-            "For everyone else, we highly recommend <strong>Vista Hermosa Resort</strong> — a cozy, condominium-style hacienda boutique hotel just 5–8 minutes from the venue, nestled next to the famous Puerto Nuevo lobster village.",
+            "For everyone else, we highly recommend <strong>Vista Hermosa Resort</strong> — a cozy, condominium-style hacienda boutique hotel just 10 minute drive from the venue, nestled next to the famous Puerto Nuevo lobster village.",
           "stay.hotel.transport":
             "One of the best perks: Vista Hermosa provides transportation to and from the venue, so you won't have to worry about a thing on the big day.",
           "stay.hotel.discount":
@@ -2712,6 +3080,37 @@
           "faq.qtaxi": "How should I get a taxi?",
           "faq.ataxi":
             "To get a taxi, call a local taxi service directly. Taxis prefer cash, so please bring cash if you plan to use one. We also recommend downloading WhatsApp and saving the taxi company we work with for easy communication and bookings. <strong>Ignacio Taxis: +52 661 112 7482</strong> (contact on WhatsApp)",
+          "explore.label": "While You're Here",
+          "explore.heading": "Things to Do in Rosarito",
+          "explore.book": "Book here \u2192",
+          "explore.valle.tag": "Day Trip ~1 hr",
+          "explore.valle.title": "Valle de Guadalupe",
+          "explore.valle.desc":
+            "Discover Valle de Guadalupe \u2014 home to over 200 wineries and one of Baja California\u2019s most beloved destinations. About an hour south of Rosarito, the valley is known for its boutique wineries, acclaimed open-air restaurants, and sweeping vineyard views.",
+          "explore.valle.guide.label": "Recommended Guide",
+          "explore.valle.guide.mobile": "Mobile &amp; WhatsApp:",
+          "explore.valle.guide.whatsapp":
+            "(WhatsApp is the fastest way to book)",
+          "explore.horses.tag": "Adventure",
+          "explore.horses.title": "Horseback Riding",
+          "explore.horses.desc":
+            "Step back in time and experience life in the Old West as you ride through 1,000 acres of privately owned ranch land and untouched wilderness. Breathe in the wide-open spaces, take in the sweeping views, and enjoy sights of grazing cattle, free-roaming horses, vibrant wildflowers, and native birds.",
+          "explore.golf.tag": "Activity",
+          "explore.golf.title": "Bajamar Golf Resort",
+          "explore.golf.desc":
+            "Plan a round of golf at Bajamar Golf Resort, where you can enjoy stunning oceanfront views and beautifully designed courses along the Baja coastline. The perfect way to relax and take in the scenery before the weekend festivities begin.",
+          "explore.puerto.tag": "To Eat",
+          "explore.puerto.title": "Puerto Nuevo",
+          "explore.puerto.desc":
+            "We are right at the start of lobster season, and Puerto Nuevo is the perfect place to enjoy a traditional mariscos and lobster meal. All restaurants in the area are great, but <strong>Ortega\u2019s</strong> is the most popular \u2014 a classic stop along the Baja coast.",
+          "explore.encanto.tag": "To Eat",
+          "explore.encanto.title": "El Encanto &amp; Los Portales",
+          "explore.encanto.desc":
+            "Visit one of the most popular spots along the Baja coast \u2014 two lively restaurants just two minutes south of Villa del Para\u00edso. Enjoy incredible drinks, great music, and stunning ocean views all in one place.",
+          "explore.splash.tag": "To Eat",
+          "explore.splash.title": "Splash",
+          "explore.splash.desc":
+            "Located right next to the venue, Splash is a great spot for casual Mexican food and catching a game. Relaxed atmosphere, good food, and an easy walk from Villa del Para\u00edso \u2014 perfect for a laid-back meal before or after the festivities.",
           "rsvp.label": "Let us know if you'll be there",
           "rsvp.text": "We'd love to celebrate this day with you.",
           "rsvp.btn": "RSVP Here",
@@ -2720,7 +3119,7 @@
             "October 2, 2027 \u00a0·\u00a0 Villa del Paraiso \u00a0·\u00a0 Rosarito, Mexico",
         },
         es: {
-          "hero.title": "Nos casamos!",
+          "hero.title": "¡Nos casamos!",
           "countdown.year": "año",
           "countdown.years": "años",
           "countdown.month": "mes",
@@ -2728,11 +3127,11 @@
           "countdown.day": "día",
           "countdown.days": "días",
           "nav.home": "Inicio",
-          "nav.location": "Locación",
+          "nav.location": "Lugar",
           "nav.travel": "Viaje",
           "nav.gallery": "Galería",
           "nav.weekend": "Programa",
-          "weekend.label": "La Celebración",
+          "weekend.label": "El horario",
           "weekend.title": "El Fin de Semana de Boda",
           "weekend.friday.label": "Evento de Bienvenida",
           "weekend.friday.meta":
@@ -2755,7 +3154,7 @@
             "Se animan los trajes de colores o trajes oscuros con un toque de color. Piensa en corbatas coloridas, corbatines o pañuelos de bolsillo. ¡Siéntete libre de divertirte con tu atuendo!",
           "weekend.collage.dresses.label": "Vestidos y Monos",
           "weekend.collage.dresses.desc":
-            "Vestidos largos o monos de colores. Si es posible, evita los estampados florales y los colores oscuros. La ceremonia se llevará a cabo en el jardín, así que por favor elige tu calzado con cuidado.",
+            "Vestidos largos o monos de colores. <strong>Evita los estampados florales y los colores oscuros.</strong> La ceremonia se llevará a cabo en el jardín, así que por favor elige tu calzado con cuidado.",
           "hero.and": "y",
           "hero.scroll": "Desplazar",
           "location.label": "Dónde celebraremos",
@@ -2763,7 +3162,8 @@
           "location.venueLabel": "Lugar",
           "location.addressLabel": "Dirección",
           "location.dateLabel": "Fecha",
-          "location.dateValue": "Sábado, 2 de octubre de 2027",
+          "location.dateValue":
+            "Viernes, 1 de octubre – Sábado, 2 de octubre de 2027",
           "location.mapLink": "Ver en Google Maps →",
           "details.heading": "Nos vemos junto al mar.",
           "gallery.label": "Un poco de nosotros",
@@ -2855,7 +3255,7 @@
             "Check-in: viernes a las 12:00 PM &nbsp;·&nbsp; Check-out: domingo a las 6:00 PM",
           "stay.hotel.title": "Hotel Vista Hermosa — Nuestra Recomendación",
           "stay.hotel.body":
-            "Para todos los demás, recomendamos ampliamente el <strong>Vista Hermosa Resort</strong> — un acogedor resort boutique estilo hacienda con alojamiento tipo condominio, a solo 5–8 minutos del lugar, junto al famoso Puerto Nuevo.",
+            "Para todos los demás, recomendamos ampliamente el <strong>Vista Hermosa Resort</strong> — un acogedor resort boutique estilo hacienda con alojamiento tipo condominio, a solo 10 minutos del lugar, junto al famoso Puerto Nuevo.",
           "stay.hotel.transport":
             "Una de sus mejores ventajas: Vista Hermosa ofrece transporte de ida y vuelta al lugar, así que no tendrás que preocuparte por nada el gran día.",
           "stay.hotel.discount":
@@ -2933,6 +3333,37 @@
           "faq.qtaxi": "¿Cómo consigo un taxi?",
           "faq.ataxi":
             "Para conseguir un taxi, llama directamente a un servicio local. Los taxis prefieren efectivo, así que trae efectivo si planeas usarlos. También recomendamos descargar WhatsApp y guardar la empresa de taxis con la que trabajamos para facilitar la comunicación y las reservas. <strong>Ignacio Taxis: +52 661 112 7482</strong> (contactar por WhatsApp)",
+          "explore.label": "Mientras Est\u00e1s Aqu\u00ed",
+          "explore.heading": "Qu\u00e9 Hacer en Rosarito",
+          "explore.book": "Reservar aqu\u00ed \u2192",
+          "explore.valle.tag": "Excursi\u00f3n \u00b7 ~1 hr",
+          "explore.valle.title": "Valle de Guadalupe",
+          "explore.valle.desc":
+            "Descubre el Valle de Guadalupe \u2014 hogar de m\u00e1s de 200 bodegas y uno de los destinos m\u00e1s queridos de Baja California. A aproximadamente una hora al sur de Rosarito, el valle es conocido por sus bodegas boutique, aclamados restaurantes al aire libre y panor\u00e1micas vistas de los vi\u00f1edos.",
+          "explore.valle.guide.label": "Gu\u00eda Recomendado",
+          "explore.valle.guide.mobile": "M\u00f3vil y WhatsApp:",
+          "explore.valle.guide.whatsapp":
+            "(WhatsApp es la forma m\u00e1s r\u00e1pida de reservar)",
+          "explore.horses.tag": "Aventura",
+          "explore.horses.title": "Paseos a Caballo",
+          "explore.horses.desc":
+            "Viaja al pasado y experimenta la vida en el Viejo Oeste cabalgando por 1,000 acres de terrenos rancheros privados y naturaleza virgen. Respira los espacios abiertos, disfruta las vistas panor\u00e1micas y observa ganado pastando, caballos en libertad, flores silvestres vibrantes y aves nativas.",
+          "explore.golf.tag": "Actividad",
+          "explore.golf.title": "Bajamar Golf Resort",
+          "explore.golf.desc":
+            "Planea una ronda de golf en Bajamar Golf Resort, donde podr\u00e1s disfrutar de impresionantes vistas al oc\u00e9ano y hermosos campos a lo largo de la costa de Baja California. La manera perfecta de relajarte y disfrutar del paisaje antes de que comiencen los festejos del fin de semana.",
+          "explore.puerto.tag": "Para Comer",
+          "explore.puerto.title": "Puerto Nuevo",
+          "explore.puerto.desc":
+            "Estamos justo al inicio de la temporada de langosta, y Puerto Nuevo es el lugar perfecto para disfrutar una tradicional comida de mariscos y langosta. Todos los restaurantes de la zona son excelentes, pero <strong>Ortega\u2019s</strong> es el m\u00e1s popular \u2014 una parada cl\u00e1sica en la costa de Baja.",
+          "explore.encanto.tag": "Para Comer",
+          "explore.encanto.title": "El Encanto &amp; Los Portales",
+          "explore.encanto.desc":
+            "Visita uno de los lugares m\u00e1s populares de la costa de Baja \u2014 dos animados restaurantes a solo dos minutos al sur de Villa del Para\u00edso. Disfruta de incre\u00edbles bebidas, buena m\u00fasica y espectaculares vistas al oc\u00e9ano, todo en un solo lugar.",
+          "explore.splash.tag": "Para Comer",
+          "explore.splash.title": "Splash",
+          "explore.splash.desc":
+            "Ubicado justo al lado del venue, Splash es un excelente lugar para disfrutar comida mexicana casual y ver un partido. Ambiente relajado, buena comida y a un paso de Villa del Para\u00edso \u2014 perfecto para una comida tranquila antes o despu\u00e9s de los festejos.",
           "rsvp.label": "Haznos saber que estarás.",
           "rsvp.text": "Nos encantaría celebrar este día contigo.",
           "rsvp.btn": "Confirmar aquí",
