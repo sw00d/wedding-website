@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sam & Frida | October 2, 2027</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="assets/bg.webp" fetchpriority="high" />
     <link
       href="https://fonts.googleapis.com/css2?family=Italiana&family=Raleway:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
@@ -210,7 +213,7 @@
         padding: 0 2rem;
         background:
           linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-          url("assets/bg.JPG") center center / cover no-repeat;
+          url("assets/bg.webp") center center / cover no-repeat;
         position: relative;
         top: 72px;
         overflow: hidden;
@@ -1651,7 +1654,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/April2023-1.JPG"
+                src="gallery/April2023-1.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1661,7 +1664,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/April2023.JPG"
+                src="gallery/April2023.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1671,7 +1674,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/June2023.JPG"
+                src="gallery/June2023.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1681,7 +1684,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/LA2023.JPG"
+                src="gallery/LA2023.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1691,7 +1694,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/10pmSonic2023.JPG"
+                src="gallery/10pmSonic2023.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1701,7 +1704,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/Dec2023.JPG"
+                src="gallery/Dec2023.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1711,7 +1714,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/Sams28thBirthday.JPG"
+                src="gallery/Sams28thBirthday.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1721,7 +1724,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/Yosemite2024.JPG"
+                src="gallery/Yosemite2024.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1731,7 +1734,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/OurFirstMoose2024.JPG"
+                src="gallery/OurFirstMoose2024.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1741,7 +1744,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/March2024.JPG"
+                src="gallery/March2024.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1750,8 +1753,8 @@
           </div>
           <div class="polaroid">
             <div class="polaroid-img">
-              <video autoplay muted loop playsinline>
-                <source src="gallery/videos/Europe2024.MOV" />
+              <video autoplay muted loop playsinline preload="none" data-lazy-video>
+                <source data-src="gallery/videos/Europe2024.MOV" />
               </video>
             </div>
             <div class="polaroid-caption">Europe, 2024</div>
@@ -1759,7 +1762,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/Sept2024.JPG"
+                src="gallery/Sept2024.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1769,7 +1772,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/BigSurOct2024-2.JPG"
+                src="gallery/BigSurOct2024-2.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1779,16 +1782,19 @@
           <div class="polaroid polaroid--animated polaroid--animated-3">
             <div class="polaroid-img">
               <img
-                src="gallery/stop-motion/October2024/greendresskiss1.jpeg"
+                src="gallery/stop-motion/October2024/greendresskiss1.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
               <img
-                src="gallery/stop-motion/October2024/greendresskiss2.jpeg"
+                src="gallery/stop-motion/October2024/greendresskiss2.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
               <img
-                src="gallery/stop-motion/October2024/greendresskiss3.jpeg"
+                src="gallery/stop-motion/October2024/greendresskiss3.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
             </div>
             <div class="polaroid-caption">October 2024</div>
@@ -1796,12 +1802,14 @@
           <div class="polaroid polaroid--animated polaroid--animated-2">
             <div class="polaroid-img">
               <img
-                src="gallery/stop-motion/Nov2024/1.JPG"
+                src="gallery/stop-motion/Nov2024/1.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
               <img
-                src="gallery/stop-motion/Nov2024/2.JPG"
+                src="gallery/stop-motion/Nov2024/2.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
             </div>
             <div class="polaroid-caption">November 2024</div>
@@ -1809,12 +1817,14 @@
           <div class="polaroid polaroid--animated polaroid--animated-2">
             <div class="polaroid-img">
               <img
-                src="gallery/negative10DegInIdaho.JPG"
+                src="gallery/negative10DegInIdaho.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
               <img
-                src="gallery/negative10DegInIdaho2.JPG"
+                src="gallery/negative10DegInIdaho2.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
             </div>
             <div class="polaroid-caption">-10° in Idaho</div>
@@ -1822,12 +1832,14 @@
           <div class="polaroid polaroid--animated polaroid--animated-2">
             <div class="polaroid-img">
               <img
-                src="gallery/stop-motion/germany2025/Germany2025.jpeg"
+                src="gallery/stop-motion/germany2025/Germany2025.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
               <img
-                src="gallery/stop-motion/germany2025/Germany2025-2.JPG"
+                src="gallery/stop-motion/germany2025/Germany2025-2.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
             </div>
             <div class="polaroid-caption">Germany, 2025</div>
@@ -1835,7 +1847,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/Sweden2025.JPG"
+                src="gallery/Sweden2025.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1845,7 +1857,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/CostaRica2025.JPG"
+                src="gallery/CostaRica2025.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1855,7 +1867,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/CostaRica2025.2.JPG"
+                src="gallery/CostaRica2025.2.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1865,7 +1877,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/May2025.JPG"
+                src="gallery/May2025.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1875,16 +1887,19 @@
           <div class="polaroid polaroid--animated polaroid--animated-3">
             <div class="polaroid-img">
               <img
-                src="gallery/stop-motion/June2025/GlacierNatParkBikeRide2025-1.JPG"
+                src="gallery/stop-motion/June2025/GlacierNatParkBikeRide2025-1.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
               <img
-                src="gallery/stop-motion/June2025/GlacierNatParkBikeRide2025-2.JPG"
+                src="gallery/stop-motion/June2025/GlacierNatParkBikeRide2025-2.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
               <img
-                src="gallery/stop-motion/June2025/GlacierNatParkBikeRide2025-3.jpeg"
+                src="gallery/stop-motion/June2025/GlacierNatParkBikeRide2025-3.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
             </div>
             <div class="polaroid-caption">Glacier, June 2025</div>
@@ -1892,16 +1907,19 @@
           <div class="polaroid polaroid--animated polaroid--animated-3">
             <div class="polaroid-img">
               <img
-                src="gallery/stop-motion/June2025-2/1.JPG"
+                src="gallery/stop-motion/June2025-2/1.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
               <img
-                src="gallery/stop-motion/June2025-2/2.JPG"
+                src="gallery/stop-motion/June2025-2/2.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
               <img
-                src="gallery/stop-motion/June2025-2/3.JPG"
+                src="gallery/stop-motion/June2025-2/3.webp"
                 alt="Sam &amp; Frida"
+                loading="lazy"
               />
             </div>
             <div class="polaroid-caption">June 2025</div>
@@ -1909,7 +1927,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/Sept2025.JPG"
+                src="gallery/Sept2025.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1918,8 +1936,8 @@
           </div>
           <div class="polaroid">
             <div class="polaroid-img">
-              <video autoplay muted loop playsinline>
-                <source src="gallery/videos/sept302025.MOV" />
+              <video autoplay muted loop playsinline preload="none" data-lazy-video>
+                <source data-src="gallery/videos/sept302025.MOV" />
               </video>
             </div>
             <div class="polaroid-caption">September 30, 2025</div>
@@ -1927,7 +1945,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/Fridas28th-Feb2026.jpeg"
+                src="gallery/Fridas28th-Feb2026.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1937,7 +1955,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/May2026.jpeg"
+                src="gallery/May2026.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1947,7 +1965,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/June2026-2.png"
+                src="gallery/June2026-2.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1957,7 +1975,7 @@
           <div class="polaroid">
             <div class="polaroid-img">
               <img
-                src="gallery/Oct2026.JPG"
+                src="gallery/Oct2026.webp"
                 alt="Sam &amp; Frida"
                 loading="lazy"
               />
@@ -1982,7 +2000,7 @@
           <!-- Friday -->
           <div class="weekend-day">
             <div class="weekend-day-image">
-              <img src="assets/cocktail.png" alt="Cocktail illustration" />
+              <img src="assets/cocktail.webp" alt="Cocktail illustration" loading="lazy" />
             </div>
             <div class="weekend-day-label" data-i18n="weekend.friday.label">
               Welcome Event
@@ -2025,7 +2043,7 @@
           <!-- Saturday -->
           <div class="weekend-day">
             <div class="weekend-day-image">
-              <img src="assets/rings.png" alt="Wedding rings illustration" />
+              <img src="assets/rings.webp" alt="Wedding rings illustration" loading="lazy" />
             </div>
             <div class="weekend-day-label" data-i18n="weekend.saturday.label">
               Wedding Day
@@ -2105,8 +2123,9 @@
                 have fun with your button ups.
               </p>
               <img
-                src="assets/collage-suits.jpg"
+                src="assets/collage-suits.webp"
                 alt="Suits and tailored formalwear inspiration"
+                loading="lazy"
               />
             </div>
             <div class="weekend-collage-item">
@@ -2126,8 +2145,9 @@
                 footwear accordingly.
               </p>
               <img
-                src="assets/collage-dresses.jpg"
+                src="assets/collage-dresses.webp"
                 alt="Dresses and gowns inspiration"
+                loading="lazy"
               />
             </div>
           </div>
@@ -2387,6 +2407,7 @@
             class="stay-card-img"
             src="assets/arial-villa.webp"
             alt="Aerial view of Villa del Paraiso"
+            loading="lazy"
           />
           <div class="stay-card-body">
             <div class="stay-card-title-row">
@@ -2428,8 +2449,9 @@
         <div class="stay-card">
           <img
             class="stay-card-img"
-            src="assets/vista-hermosa.jpg"
+            src="assets/vista-hermosa.webp"
             alt="Entrance of Vista Hermosa Resort"
+            loading="lazy"
           />
           <div class="stay-card-body">
             <div class="stay-card-title-row">
@@ -2512,8 +2534,9 @@
             </button>
             <div class="rates-panel" id="ratesPanel">
               <img
-                src="assets/vista-hermosa-price-sheet.png"
+                src="assets/vista-hermosa-price-sheet.webp"
                 alt="Vista Hermosa Resort 2027 Price Sheet"
+                loading="lazy"
               />
             </div>
           </div>
@@ -3807,6 +3830,30 @@
         collageBtn.classList.toggle("open", isOpen);
         collageBtn.setAttribute("aria-expanded", isOpen);
       });
+
+      // ── Lazy-load videos ──────────────────────────────────────────────────
+      const lazyVideos = document.querySelectorAll("video[data-lazy-video]");
+      if ("IntersectionObserver" in window) {
+        const videoObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const video = entry.target;
+            video.querySelectorAll("source[data-src]").forEach((source) => {
+              source.src = source.dataset.src;
+            });
+            video.load();
+            videoObserver.unobserve(video);
+          });
+        }, { rootMargin: "200px" });
+        lazyVideos.forEach((v) => videoObserver.observe(v));
+      } else {
+        lazyVideos.forEach((video) => {
+          video.querySelectorAll("source[data-src]").forEach((source) => {
+            source.src = source.dataset.src;
+          });
+          video.load();
+        });
+      }
     </script>
   </body>
 </html>

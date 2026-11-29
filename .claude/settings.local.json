@@ -9,7 +9,9 @@
       "Bash(sips -s format png \"/Users/samuelwood/development/wedding-website/assets/Wedding Announcement Website \\(Microsite\\) Wedding Announcement Website in Beige Blue Modern Elegance Style \\(1\\).pdf\" --out /tmp/save-the-date-preview.png 2>&1 | head -5)",
       "Bash(git add:*)",
       "Read(//private/var/folders/c4/rsj25zyn1_5492flkmn0v_780000gn/T/TemporaryItems/**)",
-      "Read(//Users/samuelwood/Desktop/**)"
+      "Read(//Users/samuelwood/Desktop/**)",
+      "Bash(which cwebp:*)",
+      "Bash(for f:*)"
     ]
   }
 }
