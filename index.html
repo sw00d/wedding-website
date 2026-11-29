@@ -3479,7 +3479,8 @@
 
       const weddingDate = new Date(2027, 9, 2); // October 2, 2027
 
-      let currentLang = localStorage.getItem("lang") || "en";
+      const _langParam = new URLSearchParams(window.location.search).get("lang");
+      let currentLang = (_langParam === "es" || _langParam === "en") ? _langParam : (localStorage.getItem("lang") || "en");
 
       function setLang(lang) {
         currentLang = lang;
